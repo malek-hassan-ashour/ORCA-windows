@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "invidious": [
+    "https://yt.chocolatemoo53.com",
+    "https://inv.nadeko.net"
+  ],
+  "yt2009": [],
+  "piped": [
+    "https://api.piped.private.coffee,https://proxy.piped.private.coffee"
+  ],
+  "typetype": [],
+  "ytapilegacy": []
+}

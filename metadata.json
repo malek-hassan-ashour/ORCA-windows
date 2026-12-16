@@ -1,0 +1,6 @@
+{
+  "name": "ORCA",
+  "description": "Privacy-focused monochrome cinema video client supporting Invidious, yt2009, Piped, TypeType, and YtAPILegacy backends with Regional Discovery and ORCA Shorts.",
+  "requestFramePermissions": [],
+  "capabilities": []
+}

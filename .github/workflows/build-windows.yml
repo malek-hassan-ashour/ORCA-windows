@@ -1,0 +1,36 @@
+name: Build ORCA Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies and Electron Builder
+        run: |
+          npm install
+          npm install --no-save electron electron-builder
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Package Windows .exe (Installer + Portable)
+        run: npx electron-builder --win --x64
+
+      - name: Upload Windows EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORCA-Windows-EXE
+          path: |
+            release/*.exe

@@ -1,0 +1,17 @@
+{
+  "name": "ORCA — Monochrome Cinema Video Client",
+  "short_name": "ORCA",
+  "description": "Privacy-focused monochrome cinema video client supporting Invidious, yt2009, Piped, TypeType, and YtAPILegacy backends.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "./assets/aistudio/ic_launcher_round_c1bef4d7.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

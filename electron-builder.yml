@@ -1,0 +1,26 @@
+appId: com.malekhassan.orca
+productName: ORCA
+copyright: Copyright © 2026 Malek Hassan Ashour (GPL-3.0-only)
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - public/assets/aistudio/ic_launcher_round_c1bef4d7.png
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: img/logo.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+portable:
+  artifactName: ORCA-${version}-Portable.exe
