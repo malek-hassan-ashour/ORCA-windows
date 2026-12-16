@@ -57,7 +57,6 @@ export function VideoPlayerView({
   const [streamLoading, setStreamLoading] = useState(true);
   const [streamError, setStreamError] = useState<string | null>(null);
   const [useEmbedFallback, setUseEmbedFallback] = useState(false);
-  const [useEmbedFallback, setUseEmbedFallback] = useState(false);
 
   const [related, setRelated] = useState<VideoInfo[]>([]);
   const [comments, setComments] = useState<CommentItem[]>([]);

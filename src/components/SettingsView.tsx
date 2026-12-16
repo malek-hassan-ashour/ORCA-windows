@@ -222,20 +222,6 @@ export function SettingsView({
     }
   };
 
-  const handleTestInstances = async () => {
-    setTestingInstances(true);
-    try {
-      const results = await backendManager.testAllConfiguredInstances(config);
-      const next: Record<string, { ok: boolean; status: number; latencyMs: number }> = {};
-      for (const r of results) {
-        next[r.entry] = { ok: r.ok, status: r.status, latencyMs: r.latencyMs };
-      }
-      setHealthMap(next);
-    } finally {
-      setTestingInstances(false);
-    }
-  };
-
   const cacheStats = orcaDb.getCacheStats();
   const downloadsCount = orcaDb.getDownloads().length;
   const activeCountryName = getLocalizedCountryName(regionalPrefs.userCountry, lang);
