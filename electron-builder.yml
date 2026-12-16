@@ -16,7 +16,7 @@ win:
     - target: portable
       arch:
         - x64
-  icon: img/logo.png
+  icon: img/logo-build.png
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true

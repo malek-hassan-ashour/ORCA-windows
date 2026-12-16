@@ -14,15 +14,6 @@ import {
   ytSuggestions,
   ytVideoDetails
 } from './electron/ytDirectEngine.mjs';
-import {
-  testBackendInstance,
-  ytChannel,
-  ytPopular,
-  ytSearch,
-  ytShorts,
-  ytSuggestions,
-  ytVideoDetails
-} from './electron/ytDirectEngine.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
