@@ -3,7 +3,11 @@ name: Build ORCA Windows EXE
 on:
   push:
     branches: [ main, master ]
+    tags: [ "v*" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -26,7 +30,7 @@ jobs:
         run: npm run build
 
       - name: Package Windows .exe (Installer + Portable)
-        run: npx electron-builder --win --x64
+        run: npx electron-builder --win --x64 --publish never
 
       - name: Upload Windows EXE Artifacts
         uses: actions/upload-artifact@v4
@@ -34,3 +38,11 @@ jobs:
           name: ORCA-Windows-EXE
           path: |
             release/*.exe
+
+      - name: Publish Windows EXEs
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: release/*.exe
+          generate_release_notes: false
+          fail_on_unmatched_files: true
